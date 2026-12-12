@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider  = "postgresql"
 }
 
 model coaches {
@@ -105,7 +105,6 @@ model players {
   height_cm                           Int?
   plays_hand                          plays_hand_type
   back_hand                           back_hand_type
-  turning_pro_year                    Int?
   career_status                       career_status_type
   coaches                             coaches[]
   matches_matches_player1_idToplayers matches[]               @relation("matches_player1_idToplayers")
@@ -133,6 +132,7 @@ model tournamenteditions {
   start_date    DateTime      @db.Date
   end_date      DateTime      @db.Date
   year          Int
+  prize_money   Int?
   matches       matches[]
   playertitles  playertitles?
   tournaments   tournaments   @relation(fields: [tournament_id], references: [tournament_id], onDelete: Cascade, onUpdate: NoAction)
@@ -147,6 +147,7 @@ model tournaments {
   surface            court_surface
   country_code       String               @db.Char(3)
   city               String               @db.VarChar(100)
+  is_indoor          Boolean              @default(false)
   courts             courts[]
   tournamenteditions tournamenteditions[]
 }
